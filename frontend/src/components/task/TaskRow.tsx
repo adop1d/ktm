@@ -17,7 +17,7 @@ const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', '
 
 const shortDate = (iso: string | undefined): string => {
   if (!iso) return '';
-  const [year, month, day] = iso.split('-');
+  const [year, month, day] = iso.slice(0, 10).split('-');
   if (!year || !month || !day) return '';
   return `${day} ${MONTHS[Number(month) - 1]}`;
 };
